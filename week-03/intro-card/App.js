@@ -11,7 +11,7 @@ export default function App() {
       <StatusBar style="light" />
       <View style={styles.card}>
         <Image source={{ uri: 'https://reactnative.dev/img/tiny_logo.png' }} style={styles.image} />
-        <Text style={styles.title}>Kerem</Text>
+        <Text style={styles.title}>Kerem Keskinoğlu</Text>
         <Text style={styles.subtitle}>Yazılım Mühendisliği Öğrencisi</Text>
         <Text style={styles.description}>React Native ile mobil arayüz geliştirmeyi öğreniyorum.</Text>
 

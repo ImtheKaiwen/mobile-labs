@@ -3,9 +3,10 @@ import { StatusBar } from 'expo-status-bar';
 import Header from './components/Header';
 
 const student = {
-  name: 'Kerem',
-  number: '000000000',
+  name: 'Kerem Keskinoğlu',
+  number: '2310238001',
   department: 'Yazılım Mühendisliği',
+  university: 'Karabük Üniversitesi',
 };
 
 export default function App() {
@@ -22,6 +23,8 @@ export default function App() {
           <Text style={styles.value}>{student.number}</Text>
           <Text style={styles.label}>Bölüm</Text>
           <Text style={styles.value}>{student.department}</Text>
+          <Text style={styles.label}>Üniversite</Text>
+          <Text style={styles.value}>{student.university}</Text>
         </View>
       </View>
     </View>

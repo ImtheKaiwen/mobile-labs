@@ -5,7 +5,7 @@ import ContactInfo from './components/ContactInfo';
 import Interests from './components/Interests';
 
 const profile = {
-  name: 'Kerem',
+  name: 'Kerem Keskinoğlu',
   department: 'Yazılım Mühendisliği',
   university: 'Karabük Üniversitesi',
   bio: 'Mobil uygulama geliştirme, yapay zekâ ve kullanıcı deneyimi alanlarıyla ilgileniyorum.',
