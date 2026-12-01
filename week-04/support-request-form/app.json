@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Support Request Form",
+    "slug": "support-request-form",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}

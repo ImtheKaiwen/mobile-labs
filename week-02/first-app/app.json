@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "First App",
+    "slug": "first-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}

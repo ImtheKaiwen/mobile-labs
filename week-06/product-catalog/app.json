@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Product Catalog",
+    "slug": "product-catalog",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "productcatalog",
+    "plugins": [
+      "expo-router",
+      "expo-font"
+    ]
+  }
+}

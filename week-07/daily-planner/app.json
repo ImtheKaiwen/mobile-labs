@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Daily Planner",
+    "slug": "daily-planner",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "scheme": "dailyplanner",
+    "plugins": [
+      "expo-router",
+      "expo-font"
+    ]
+  }
+}

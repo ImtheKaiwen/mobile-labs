@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Support Dashboard",
+    "slug": "support-dashboard",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}

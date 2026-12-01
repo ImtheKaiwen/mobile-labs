@@ -1,113 +1,22 @@
-# Ecommerce Lab
+# E-Commerce App
 
-React Native ve Expo kullanılarak geliştirilmiş, API tabanlı üç ekranlı bir e-ticaret uygulamasıdır. Uygulama; ürün listeleme, ürün detaylarını görüntüleme ve Context API ile sepet yönetimi özelliklerini içerir.
+API-based store with product list, product details and cart.
 
-## Özellikler
+## Features
 
-- DummyJSON REST API üzerinden ürün verilerini çekme
-- Yeniden kullanılabilir ürün kartı bileşeni
-- Ürün detay sayfası
-- Dosya tabanlı yönlendirme
-- Context API ile ortak sepet durumu
-- Ürün ekleme, adet değiştirme ve sepetten kaldırma
-- Yükleme, hata ve boş sepet durumları
-
-## Teknolojiler
-
-- React Native
-- Expo
+- DummyJSON REST API
 - Expo Router
-- JavaScript
-- React Context API
-- React Hooks
-- DummyJSON API
+- Cart state with Context API
 
-## Proje Yapısı
+## Screenshots
 
-```text
-app/
-  _layout.js
-  index.js
-  cart.js
-  product/
-    [id].js
+<img src="../docs/img/week-10-ecommerce-products.png" alt="week-10-ecommerce-products" width="240">
+<img src="../docs/img/week-10-ecommerce-detail.png" alt="week-10-ecommerce-detail" width="240">
 
-components/
-  ProductCard.js
-
-context/
-  CartContext.js
-```
-
-## Gereksinimler
-
-- Node.js sürüm 18 veya üzeri
-- npm
-- Expo Go mobil uygulaması
-- Bilgisayar ve mobil cihazın aynı ağ üzerinde bulunması
-
-## Kurulum
-
-Proje dizininde aşağıdaki komutları çalıştırın:
+## Run
 
 ```bash
-npm install
+cd week-10
+npm install --legacy-peer-deps
+npx expo start
 ```
-
-## Çalıştırma
-
-Geliştirme sunucusunu başlatmak için:
-
-```bash
-npm start
-```
-
-Expo Go ile önbelleği temizleyerek başlatmak için:
-
-```bash
-npm run start:clear
-```
-
-Android hedefinde başlatmak için:
-
-```bash
-npm run start:android
-```
-
-iOS hedefinde başlatmak için:
-
-```bash
-npm run start:ios
-```
-
-Web hedefinde başlatmak için:
-
-```bash
-npm run start:web
-```
-
-Android üretim dışı bundle çıktısı oluşturmak için:
-
-```bash
-npm run export:android
-```
-
-## Kullanılan API
-
-Ürün listesi:
-
-```text
-https://dummyjson.com/products?limit=20
-```
-
-Ürün detayı:
-
-```text
-https://dummyjson.com/products/{id}
-```
-
-## Sayfa Akışı
-
-- Ana sayfa: `/`
-- Ürün detay sayfası: `/product/{id}`
-- Sepet sayfası: `/cart`

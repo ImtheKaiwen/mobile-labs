@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Ticket Tracker",
+    "slug": "ticket-tracker",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "tickettracker",
+    "plugins": [
+      "expo-router",
+      "expo-font"
+    ]
+  }
+}

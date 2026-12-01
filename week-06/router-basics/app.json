@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Router Basics",
+    "slug": "router-basics",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "routerbasics",
+    "plugins": [
+      "expo-router",
+      "expo-font"
+    ]
+  }
+}

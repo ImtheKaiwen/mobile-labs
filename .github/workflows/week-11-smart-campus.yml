@@ -1,0 +1,18 @@
+name: week-11-smart-campus
+
+on:
+  push:
+    paths:
+      - 'week-11/smart-campus/**'
+      - '.github/workflows/week-11-smart-campus.yml'
+      - '.github/workflows/expo-build.yml'
+  pull_request:
+    paths:
+      - 'week-11/smart-campus/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: ./.github/workflows/expo-build.yml
+    with:
+      project: week-11/smart-campus

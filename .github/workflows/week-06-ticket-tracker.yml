@@ -1,0 +1,18 @@
+name: week-06-ticket-tracker
+
+on:
+  push:
+    paths:
+      - 'week-06/ticket-tracker/**'
+      - '.github/workflows/week-06-ticket-tracker.yml'
+      - '.github/workflows/expo-build.yml'
+  pull_request:
+    paths:
+      - 'week-06/ticket-tracker/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: ./.github/workflows/expo-build.yml
+    with:
+      project: week-06/ticket-tracker

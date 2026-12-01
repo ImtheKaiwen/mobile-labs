@@ -1,0 +1,18 @@
+name: week-06-router-basics
+
+on:
+  push:
+    paths:
+      - 'week-06/router-basics/**'
+      - '.github/workflows/week-06-router-basics.yml'
+      - '.github/workflows/expo-build.yml'
+  pull_request:
+    paths:
+      - 'week-06/router-basics/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: ./.github/workflows/expo-build.yml
+    with:
+      project: week-06/router-basics

@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "Smart Campus",
+    "slug": "smart-campus",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "smartcampus",
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Sorun fotoğrafı çekmek için kamera erişimi gerekir.",
+          "photosPermission": "Sorun fotoğrafı seçmek için galeri erişimi gerekir."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Sorunun konumunu kaydetmek için konum erişimi gerekir."
+        }
+      ]
+    ]
+  }
+}

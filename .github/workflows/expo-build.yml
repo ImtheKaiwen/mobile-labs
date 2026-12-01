@@ -1,0 +1,40 @@
+name: Expo build
+
+on:
+  workflow_call:
+    inputs:
+      project:
+        description: Project directory
+        required: true
+        type: string
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ${{ inputs.project }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: ${{ inputs.project }}/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Run Expo Doctor
+        run: npx expo-doctor
+
+      - name: Build Android bundle
+        run: npm run export:android
+
+      - name: Build web bundle
+        run: npm run export:web
