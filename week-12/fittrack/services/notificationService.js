@@ -13,6 +13,7 @@ Notifications.setNotificationHandler({
 });
 
 export async function requestNotificationPermission() {
+  if (Platform.OS === 'web') return false;
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
       name: 'FitTrack hatırlatmaları',
@@ -27,6 +28,7 @@ export async function requestNotificationPermission() {
 }
 
 export async function cancelReminder(uid) {
+  if (Platform.OS === 'web') return;
   const notifications = await Notifications.getAllScheduledNotificationsAsync();
   const reminders = notifications.filter(
     (item) =>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Alert, Pressable, Switch, View } from 'react-native';
+import { Pressable, Switch, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { signOut, updateProfile } from 'firebase/auth';
 import { Ionicons } from '@expo/vector-icons';
@@ -26,6 +26,7 @@ import {
   scheduleTestNotification,
 } from '../../services/notificationService';
 import { saveProfile } from '../../services/firestoreService';
+import { confirmAction } from '../../utils/dialog';
 import { validateProfile } from '../../utils/validation';
 
 const THEME_OPTIONS = [
@@ -136,22 +137,20 @@ export default function ProfileScreen() {
   }
 
   function confirmSignOut() {
-    Alert.alert('Oturumu kapat?', 'Kaydedilmemiş değişiklikler kaybolur.', [
-      { text: 'Vazgeç', style: 'cancel' },
-      {
-        text: 'Çıkış Yap',
-        style: 'destructive',
-        onPress: async () => {
-          try {
-            if (user?.uid) await cancelReminder(user.uid);
-            await signOut(auth);
-            router.replace('/sign-in');
-          } catch (_signOutError) {
-            setError('Oturum kapatılamadı. Yeniden dene.');
-          }
-        },
+    confirmAction({
+      title: 'Oturumu kapat?',
+      message: 'Kaydedilmemiş değişiklikler kaybolur.',
+      confirmLabel: 'Çıkış Yap',
+      onConfirm: async () => {
+        try {
+          if (user?.uid) await cancelReminder(user.uid);
+          await signOut(auth);
+          router.replace('/sign-in');
+        } catch (_signOutError) {
+          setError('Oturum kapatılamadı. Yeniden dene.');
+        }
       },
-    ]);
+    });
   }
 
   if (profileQuery.loading) {

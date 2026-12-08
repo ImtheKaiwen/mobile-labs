@@ -1,15 +1,20 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { useColorScheme } from 'nativewind';
+import { Platform, useColorScheme as useSystemColorScheme } from 'react-native';
+import { colorScheme as nativeWindScheme, useColorScheme } from 'nativewind';
 
 const STORAGE_KEY = 'fittrack.theme.preference';
 const ThemeContext = createContext(null);
+// The setter returned by useColorScheme() changes on every render, which would
+// re-run the effects below, so use NativeWind's stable one.
+const setColorScheme = (scheme) => nativeWindScheme.set(scheme);
 
 export function ThemeProvider({ children }) {
-  const { colorScheme, setColorScheme } = useColorScheme();
+  const { colorScheme } = useColorScheme();
   const [preference, setPreference] = useState('system');
   const [ready, setReady] = useState(false);
   const [error, setError] = useState(null);
+  const systemScheme = useSystemColorScheme();
 
   useEffect(() => {
     let active = true;
@@ -30,7 +35,14 @@ export function ThemeProvider({ children }) {
     return () => {
       active = false;
     };
-  }, [setColorScheme]);
+  }, []);
+
+  // On web, NativeWind's "system" mode does not add the class that global.css
+  // relies on, so resolve it to an explicit light or dark value there.
+  useEffect(() => {
+    if (Platform.OS !== 'web' || !ready) return;
+    setColorScheme(preference === 'system' ? systemScheme ?? 'light' : preference);
+  }, [ready, preference, systemScheme]);
 
   const changePreference = useCallback(async (next) => {
     if (!['system', 'light', 'dark'].includes(next)) {
@@ -45,7 +57,7 @@ export function ThemeProvider({ children }) {
       setError('Tema tercihi kaydedilemedi. Yeniden dene.');
       throw storageError;
     }
-  }, [setColorScheme]);
+  }, []);
 
   const value = useMemo(
     () => ({

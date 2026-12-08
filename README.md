@@ -124,3 +124,12 @@ Captured from the web builds.
 <img src="./docs/img/week-11-smart-campus-home.png" alt="week-11-smart-campus-home" width="240">
 <img src="./docs/img/week-11-smart-campus-list.png" alt="week-11-smart-campus-list" width="240">
 <img src="./docs/img/week-11-smart-campus-detail.png" alt="week-11-smart-campus-detail" width="240">
+
+### Week 12 · [FitTrack](./week-12/fittrack)
+
+Captured from the web build with in-memory sample data in place of Firebase.
+
+<img src="./docs/img/week-12-fittrack-sign-in.png" alt="week-12-fittrack-sign-in" width="240">
+<img src="./docs/img/week-12-fittrack-dashboard.png" alt="week-12-fittrack-dashboard" width="240">
+<img src="./docs/img/week-12-fittrack-history.png" alt="week-12-fittrack-history" width="240">
+<img src="./docs/img/week-12-fittrack-dashboard-dark.png" alt="week-12-fittrack-dashboard-dark" width="240">

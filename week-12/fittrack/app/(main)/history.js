@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Alert, Pressable, Share, View } from 'react-native';
+import { Pressable, Share, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { ACTIVITY_TYPES } from '../../constants/activityTypes';
 import RouteMap from '../../components/RouteMap';
@@ -26,16 +26,9 @@ import {
   updateActivity,
 } from '../../services/firestoreService';
 import { sendLocalNotification } from '../../services/notificationService';
-import {
-  calculateSpeed,
-  distanceFromSteps,
-  estimateCalories,
-  formatDuration,
-  formatNumber,
-  getEligibleBadges,
-  parseLocalizedNumber,
-  validateActivity,
-} from '../../utils/calculations';
+import { buildActivityUpdate } from '../../utils/activityEdit';
+import { formatDuration, formatNumber, getEligibleBadges } from '../../utils/calculations';
+import { confirmAction } from '../../utils/dialog';
 
 const FILTERS = [
   { id: 'all', label: 'Tümü' },
@@ -72,18 +65,10 @@ export default function HistoryScreen() {
 
   async function saveEdit() {
     if (!editing || busy) return;
-    const steps = editing.type === 'cycle' ? 0 : parseLocalizedNumber(stepsText);
-    const duration = Math.round(parseLocalizedNumber(minutesText) * 60);
-    const distance = editing.distanceSource === 'gps'
-      ? Number(editing.distance) || 0
-      : editing.distanceSource === 'step_estimate'
-        ? distanceFromSteps(steps)
-        : parseLocalizedNumber(distanceText);
-    const validationError = validateActivity({
-      type: editing.type,
-      steps,
-      duration,
-      distance,
+    const { changes, error: validationError } = buildActivityUpdate(editing, {
+      stepsText,
+      minutesText,
+      distanceText,
     });
     if (validationError) {
       setMessage(validationError);
@@ -94,18 +79,7 @@ export default function HistoryScreen() {
     setBusy(true);
     setMessage(null);
     try {
-      await updateActivity(user.uid, editing.id, {
-        steps,
-        stepSource: editing.type === 'cycle'
-          ? 'none'
-          : steps !== Number(editing.steps || 0)
-            ? 'manual'
-            : editing.stepSource || 'manual',
-        duration,
-        distance: Number(distance.toFixed(3)),
-        calories: estimateCalories(editing.type, duration),
-        speed: Number(calculateSpeed(distance, duration).toFixed(2)),
-      });
+      await updateActivity(user.uid, editing.id, changes);
       setEditing(null);
       setMessage('Aktivite güncellendi.');
       setMessageTone('success');
@@ -132,31 +106,25 @@ export default function HistoryScreen() {
   }
 
   function confirmDelete(activity) {
-    Alert.alert(
-      'Aktiviteyi sil?',
-      'Bu kayıt kalıcı olarak silinir. Daha önce kazanılan rozetler korunur.',
-      [
-        { text: 'Vazgeç', style: 'cancel' },
-        {
-          text: 'Sil',
-          style: 'destructive',
-          onPress: async () => {
-            setBusy(true);
-            try {
-              await deleteActivity(user.uid, activity.id);
-              setMessage('Aktivite silindi.');
-              setMessageTone('success');
-              if (editing?.id === activity.id) setEditing(null);
-            } catch (_deleteError) {
-              setMessage('Aktivite silinemedi. Bağlantını kontrol et.');
-              setMessageTone('error');
-            } finally {
-              setBusy(false);
-            }
-          },
-        },
-      ],
-    );
+    confirmAction({
+      title: 'Aktiviteyi sil?',
+      message: 'Bu kayıt kalıcı olarak silinir. Daha önce kazanılan rozetler korunur.',
+      confirmLabel: 'Sil',
+      onConfirm: async () => {
+        setBusy(true);
+        try {
+          await deleteActivity(user.uid, activity.id);
+          setMessage('Aktivite silindi.');
+          setMessageTone('success');
+          if (editing?.id === activity.id) setEditing(null);
+        } catch (_deleteError) {
+          setMessage('Aktivite silinemedi. Bağlantını kontrol et.');
+          setMessageTone('error');
+        } finally {
+          setBusy(false);
+        }
+      },
+    });
   }
 
   async function shareActivity(activity) {

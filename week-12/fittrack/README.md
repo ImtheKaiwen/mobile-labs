@@ -11,6 +11,15 @@ A Turkish-language Expo app for activity tracking, daily goals, route history, s
 - Daily, 7-day, and 30-day summaries, sensor charts, six badges, personal records, and a daily goal
 - Local reminders, goal/badge notifications, and system/light/dark theme selection
 
+## Screenshots
+
+Captured from the web build with in-memory sample data in place of Firebase.
+
+<img src="../../docs/img/week-12-fittrack-sign-in.png" alt="week-12-fittrack-sign-in" width="240">
+<img src="../../docs/img/week-12-fittrack-dashboard.png" alt="week-12-fittrack-dashboard" width="240">
+<img src="../../docs/img/week-12-fittrack-history.png" alt="week-12-fittrack-history" width="240">
+<img src="../../docs/img/week-12-fittrack-dashboard-dark.png" alt="week-12-fittrack-dashboard-dark" width="240">
+
 ## Setup
 
 Requirements: Node.js 20+, npm, Expo Go (or a development build), and a Firebase project.
