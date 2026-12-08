@@ -21,6 +21,7 @@ Weekly React Native and Expo applications for the Mobile Programming course. Eve
 | 7 | [Themed Daily Planner](./week-07/daily-planner) | Daily plan screen that follows the device light or dark theme. | [![week-07-daily-planner](https://github.com/ImtheKaiwen/mobile-labs/actions/workflows/week-07-daily-planner.yml/badge.svg)](https://github.com/ImtheKaiwen/mobile-labs/actions/workflows/week-07-daily-planner.yml) |
 | 10 | [E-Commerce App](./week-10) | API-based store with product list, product details and cart. | [![week-10-ecommerce](https://github.com/ImtheKaiwen/mobile-labs/actions/workflows/week-10-ecommerce.yml/badge.svg)](https://github.com/ImtheKaiwen/mobile-labs/actions/workflows/week-10-ecommerce.yml) |
 | 11 | [Smart Campus](./week-11/smart-campus) | Report campus problems with a photo and location, stored on the device. | [![week-11-smart-campus](https://github.com/ImtheKaiwen/mobile-labs/actions/workflows/week-11-smart-campus.yml/badge.svg)](https://github.com/ImtheKaiwen/mobile-labs/actions/workflows/week-11-smart-campus.yml) |
+| 12 | [FitTrack](./week-12/fittrack) | Activity tracking with Firebase, foreground GPS, sensor fallbacks, history, goals, badges, and reminders. | [![week-12-fittrack](https://github.com/ImtheKaiwen/mobile-labs/actions/workflows/week-12-fittrack.yml/badge.svg)](https://github.com/ImtheKaiwen/mobile-labs/actions/workflows/week-12-fittrack.yml) |
 
 Week 1 was an introductory lecture and weeks 8 and 9 have no lab material in this repository. The week numbers of the older labs are inferred from the course documents.
 
