@@ -1,0 +1,34 @@
+name: week-12-fittrack
+
+on:
+  push:
+    paths:
+      - 'week-12/fittrack/**'
+      - '.github/workflows/week-12-fittrack.yml'
+      - '.github/workflows/expo-build.yml'
+  pull_request:
+    paths:
+      - 'week-12/fittrack/**'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: week-12/fittrack
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: week-12/fittrack/package-lock.json
+      - run: npm ci --legacy-peer-deps
+      - run: npm run lint
+      - run: npm test
+
+  build:
+    uses: ./.github/workflows/expo-build.yml
+    with:
+      project: week-12/fittrack
